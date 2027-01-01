@@ -1,4 +1,4 @@
-/* Pure Soothe Mobile Spa – shared stylesheet (v13) */
+/* Pure Soothe Mobile Spa – shared stylesheet (v14) */
 
 /* ---------- Fonts (self-hosted, no remote requests) ---------- */
 @font-face { font-family: "Cormorant Garamond"; font-weight: 600; font-style: normal; font-display: swap; src: url("../fonts/cormorant-garamond-latin-600-normal.woff2") format("woff2"); }
@@ -597,3 +597,20 @@ a.tile:focus-visible { outline: 2px solid #8A6516; outline-offset: 2px; }
 a.tile:focus-visible { outline-color: #8A6516; outline-offset: 2px; }
 .wa-float:focus-visible { outline: 2px solid #8A6516; outline-offset: 3px; box-shadow: 0 0 0 8px rgba(251, 243, 228, 0.97), var(--gold-glow); } /* beige halo extends past the ring so it is judged against beige on any page background */
 
+
+/* ---------- v14: #74 travel fee notice, #75 cupping set picture ---------- */
+.travel-card { max-width: 900px; margin: 24px auto 0; padding: 24px 20px; box-sizing: border-box; background: var(--white); border: 2px solid var(--gold); border-radius: 16px; box-shadow: var(--gold-glow); display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+.travel-icon { width: 48px; height: 48px; border-radius: 50%; background: var(--gold); display: flex; align-items: center; justify-content: center; flex: none; }
+.travel-card h3 { font-size: 36px; color: var(--brown); }
+.travel-card p { margin: 0; max-width: 560px; font-family: var(--sans); font-size: 17px; font-weight: 600; line-height: 1.6; color: var(--brown); }
+.travel-card + .price-note { margin-top: 24px; }
+.card-set .set-row { display: flex; align-items: center; gap: 16px; }
+.card-set .set-pic { flex: none; width: 160px; height: auto; aspect-ratio: 10 / 7; display: block; border-radius: 8px; }
+.card-set .set-text { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.card-set .photo { min-height: 230px; height: 230px; }
+@media (min-width: 1140px) {
+  .card.card-set { grid-template-columns: 300px 1fr; }
+  .card-set .photo { height: auto; min-height: 230px; }
+  .card-set .set-row { align-items: flex-start; gap: 18px; }
+  .card-set .set-pic { width: 170px; }
+}
