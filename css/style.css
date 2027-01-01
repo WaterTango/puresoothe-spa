@@ -1,4 +1,4 @@
-/* Pure Soothe Mobile Spa – shared stylesheet (v12) */
+/* Pure Soothe Mobile Spa – shared stylesheet (v13) */
 
 /* ---------- Fonts (self-hosted, no remote requests) ---------- */
 @font-face { font-family: "Cormorant Garamond"; font-weight: 600; font-style: normal; font-display: swap; src: url("../fonts/cormorant-garamond-latin-600-normal.woff2") format("woff2"); }
@@ -440,21 +440,22 @@ main > section + section { border-top: 1px solid var(--gold); }
   ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.25s; }
 
   /* section reveal: fade up once (start state only when JS has added .js) */
-  .js .rv { opacity: 0; transform: translateY(12px); transition: opacity .5s ease-out, transform .5s ease-out; }
+  .js .rv { opacity: 0; transform: translateY(12px); transition: opacity .28s ease-out, transform .28s ease-out; }
+  .js .rv.rv-now { transition: none; }
   .js .rv.rv-in { opacity: 1; transform: none; }
 
   /* buttons */
-  .btn, .view-prices { transition: transform .15s ease-out, box-shadow .15s ease-out; }
+  .btn, .view-prices { transition: transform .15s ease-out; }
   .btn:active, .view-prices:active { transform: scale(0.98); }
   /* cards, tabs */
-  .card, .quick-card { transition: transform .18s ease-out, border-color .18s ease-out, box-shadow .18s ease-out; }
-  .thumb, .hotel { transition: background-color .15s ease-out, border-color .15s ease-out, box-shadow .15s ease-out; }
-  .h-step { transition: opacity .2s ease-out; }
+  .card, .quick-card { transition: transform .15s ease-out, border-color .15s ease-out; }
+  .thumb, .hotel { transition: background-color .15s ease-out, border-color .15s ease-out; }
+  .h-step { transition: opacity .15s ease-out; }
   /* mobile menu */
-  .menu-btn span { transition: transform .2s ease-out, opacity .2s ease-out; }
-  .nav ul { transition: opacity .2s ease-out, transform .2s ease-out, visibility 0s linear .2s; }
-  .nav.menu-open ul { transition: opacity .2s ease-out, transform .2s ease-out, visibility 0s; }
-  .nav { transition: transform .25s ease-out; }
+  .menu-btn span { transition: transform .15s ease-out, opacity .15s ease-out; }
+  .nav ul { transition: opacity .15s ease-out, transform .15s ease-out, visibility 0s linear .15s; }
+  .nav.menu-open ul { transition: opacity .15s ease-out, transform .15s ease-out, visibility 0s; }
+  .nav { transition: transform .15s ease-out; }
   /* floating button: fade in once, 1s after load */
   .wa-float { animation: wa-in .4s ease-out 1s both; }
   @keyframes wa-in { from { opacity: 0; } to { opacity: 1; } }
@@ -499,14 +500,14 @@ main > section + section { border-top: 1px solid var(--gold); }
 
 @media (prefers-reduced-motion: no-preference) {
   /* #52.1 heading underline draws in with its heading */
-  .js .head.rv .bar, .js .cat-title.rv + .cat-bar { transform: scaleX(0); transition: transform .5s ease-out; }
+  .js .head.rv .bar, .js .cat-title.rv + .cat-bar { transform: scaleX(0); transition: transform .28s ease-out; }
   .js .head.rv.rv-in .bar, .js .cat-title.rv.rv-in + .cat-bar { transform: none; }
-  .h-tick { transition: opacity .2s ease-out, transform .2s ease-out; }
-  .nav::after { transition: opacity .2s ease-out; }
-  .nav ul a .nl::after { transition: transform .2s ease-out; }
+  .h-tick { transition: opacity .15s ease-out, transform .15s ease-out; }
+  .nav::after { transition: opacity .15s ease-out; }
+  .nav ul a .nl::after { transition: transform .15s ease-out; }
   .hotel-btn .arr { transition: transform .15s ease-out; }
   .hotel-btn:active .arr { transform: translateX(4px); }
-  .card .photo::before { transition: transform .4s ease-out; }
+  .card .photo::before { transition: transform .15s ease-out; }
 }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) {
   .hotel-btn:hover .arr { transform: translateX(4px); }
@@ -596,5 +597,3 @@ a.tile:focus-visible { outline: 2px solid #8A6516; outline-offset: 2px; }
 a.tile:focus-visible { outline-color: #8A6516; outline-offset: 2px; }
 .wa-float:focus-visible { outline: 2px solid #8A6516; outline-offset: 3px; box-shadow: 0 0 0 8px rgba(251, 243, 228, 0.97), var(--gold-glow); } /* beige halo extends past the ring so it is judged against beige on any page background */
 
-/* #67 four nav links: tighter spacing at 601-700px so the second nav row does not overflow */
-@media (min-width: 601px) and (max-width: 700px) { .nav ul { gap: 4px; } .nav ul a { padding: 0 12px; } }

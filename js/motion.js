@@ -29,7 +29,8 @@
     ids.forEach(function (id) { var el = document.getElementById(id); if (el) cur.observe(el); });
   }
 
-  // #43.2 reveal (not under reduced motion)
+  // #43.2 / #72 reveal (not under reduced motion): fade up once, <=300 ms, starts 20% of the viewport before the element enters,
+  // elements already passed show instantly, each element is revealed once and then unobserved. No scroll listeners, no layout reads.
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   if (!('IntersectionObserver' in window)) return;
   var els = [].slice.call(document.querySelectorAll('.head, .cat-title, .card, .quick-card, .qm-title, .trc, .hotels-head'));
@@ -37,18 +38,25 @@
   var targets = els.filter(function (el) {
     var r = el.getBoundingClientRect();
     if (!r.width && !r.height) return false;      // not displayed at this width
-    if (r.top < vh && r.bottom > 0) return false;  // above the fold: untouched
+    if (r.bottom <= 0) return false;               // already above the screen: shown as is
+    if (r.top < vh) return false;                  // on the first screen: untouched
     el.classList.add('rv');
     return true;
   });
+  var clear = function (el, ms) { setTimeout(function () { el.classList.remove('rv', 'rv-in', 'rv-now'); }, ms); };
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (en) {
-      if (!en.isIntersecting) return;
       var el = en.target;
-      io.unobserve(el);
-      el.classList.add('rv-in');
-      setTimeout(function () { el.classList.remove('rv', 'rv-in'); }, 700);
+      if (en.isIntersecting) {
+        io.unobserve(el);
+        el.classList.add('rv-in');
+        clear(el, 320);
+      } else if (en.boundingClientRect.top < 0) {  // scrolled past before it was seen: no catching up
+        io.unobserve(el);
+        el.classList.add('rv-now', 'rv-in');
+        clear(el, 40);
+      }
     });
-  }, { threshold: 0.15 });
+  }, { rootMargin: '0px 0px 20% 0px', threshold: 0 });
   targets.forEach(function (el) { io.observe(el); });
 })();
