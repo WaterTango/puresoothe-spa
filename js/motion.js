@@ -33,7 +33,7 @@
   // elements already passed show instantly, each element is revealed once and then unobserved. No scroll listeners, no layout reads.
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   if (!('IntersectionObserver' in window)) return;
-  var els = [].slice.call(document.querySelectorAll('.head, .cat-title, .card, .quick-card, .qm-title, .trc, .hotels-head'));
+  var els = [].slice.call(document.querySelectorAll('.head, .cat-title, .card, .quick-card, .qm-title, .trc, .hotels-head, .travel-card'));
   var vh = window.innerHeight || document.documentElement.clientHeight;
   var targets = els.filter(function (el) {
     var r = el.getBoundingClientRect();
