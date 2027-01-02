@@ -1,4 +1,4 @@
-/* Pure Soothe Mobile Spa – shared stylesheet (v14) */
+/* Pure Soothe Mobile Spa – shared stylesheet (v15) */
 
 /* ---------- Fonts (self-hosted, no remote requests) ---------- */
 @font-face { font-family: "Cormorant Garamond"; font-weight: 600; font-style: normal; font-display: swap; src: url("../fonts/cormorant-garamond-latin-600-normal.woff2") format("woff2"); }
@@ -614,3 +614,6 @@ a.tile:focus-visible { outline-color: #8A6516; outline-offset: 2px; }
   .card-set .set-row { align-items: flex-start; gap: 18px; }
   .card-set .set-pic { width: 170px; }
 }
+
+/* v15: #77 the longer Cupping tile label may wrap */
+.card[data-treatment="Cupping"] a.tile .t-dur { line-height: 1.3; }
